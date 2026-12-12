@@ -44,5 +44,11 @@
                 <a href="{{ route('cvs.index') }}" class="text-gray-600 underline">Annuler</a>
             </div>
         </form>
+
+        @if (session('status'))
+            <p class="mt-4 text-emerald-700">{{ session('status') }}</p>
+        @endif
+
+        @includeWhen($cv->exists, 'cvs.sections')
     </div>
 </x-app-layout>

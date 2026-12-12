@@ -9,4 +9,9 @@ class Cv extends Model
     protected $fillable = ['title', 'language', 'personal_info', 'summary'];
 
     protected $casts = ['personal_info' => 'array'];
+
+    public function sections()
+    {
+        return $this->hasMany(CvSection::class)->orderBy('sort_order')->orderBy('id');
+    }
 }

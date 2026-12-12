@@ -25,7 +25,7 @@ class CvController extends Controller
         $cv->user_id = $request->user()->id;
         $cv->save();
 
-        return redirect()->route('cvs.index')->with('status', 'CV créé.');
+        return redirect()->route('cvs.edit', $cv)->with('status', 'CV créé. Ajoute maintenant tes sections.');
     }
 
     public function edit(Request $request, Cv $cv)
