@@ -19,6 +19,8 @@
                         <p class="text-sm text-gray-500">{{ $cv->language === 'en' ? 'Anglais' : 'Français' }}, modifié {{ $cv->updated_at->locale('fr')->diffForHumans() }}</p>
                     </div>
                     <div class="flex items-center gap-4 text-sm">
+                        <a href="{{ route('cvs.preview', $cv) }}" class="underline">Aperçu</a>
+                        <a href="{{ route('cvs.pdf', $cv) }}" class="underline">PDF</a>
                         <a href="{{ route('cvs.edit', $cv) }}" class="text-emerald-700 underline">Modifier</a>
                         <form method="POST" action="{{ route('cvs.destroy', $cv) }}" onsubmit="return confirm('Supprimer ce CV ?')">
                             @csrf

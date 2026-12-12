@@ -49,6 +49,13 @@
             <p class="mt-4 text-emerald-700">{{ session('status') }}</p>
         @endif
 
+        @if ($cv->exists)
+            <p class="mt-4 flex gap-4">
+                <a href="{{ route('cvs.preview', $cv) }}" class="underline">Aperçu</a>
+                <a href="{{ route('cvs.pdf', $cv) }}" class="underline">Télécharger en PDF</a>
+            </p>
+        @endif
+
         @includeWhen($cv->exists, 'cvs.sections')
     </div>
 </x-app-layout>
