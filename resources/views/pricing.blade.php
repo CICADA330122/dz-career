@@ -29,6 +29,11 @@
                             <li>✓ {{ $labels[$feature] ?? $feature }}</li>
                         @endforeach
                     </ul>
+                    @if ($package->price > 0)
+                        <a href="{{ route('orders.create', $package->slug) }}" class="mt-6 text-center px-4 py-2 bg-emerald-700 text-white rounded-md">Commander</a>
+                    @else
+                        <a href="{{ route('cvs.index') }}" class="mt-6 text-center px-4 py-2 border border-emerald-700 text-emerald-700 rounded-md">Commencer</a>
+                    @endif
                 </section>
             @endforeach
         </div>
