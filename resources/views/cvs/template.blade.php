@@ -4,6 +4,7 @@
         ? ['summary' => 'Profile', 'education' => 'Education', 'experience' => 'Experience', 'projects' => 'Projects', 'skills' => 'Skills', 'languages' => 'Languages', 'certifications' => 'Certifications']
         : ['summary' => 'Profil', 'education' => 'Formation', 'experience' => 'Expérience', 'projects' => 'Projets', 'skills' => 'Compétences', 'languages' => 'Langues', 'certifications' => 'Certifications'];
     $order = ['education', 'experience', 'projects', 'skills', 'languages', 'certifications'];
+    $modern = \Illuminate\Support\Facades\DB::table('templates')->where('id', $cv->template_id)->value('slug') === 'moderne';
 @endphp
 <!DOCTYPE html>
 <html lang="{{ $cv->language }}">
@@ -18,6 +19,10 @@
         h2 { font-size: 12pt; color: #065f46; border-bottom: 1px solid #065f46; margin: 16px 0 6px; padding-bottom: 2px; }
         p { margin: 2px 0; }
         .item { margin-bottom: 8px; page-break-inside: avoid; }
+    @if ($modern)
+        h1 { color: #fff; background: #1e3a8a; padding: 12px; }
+        h2 { color: #1e3a8a; border-bottom: 0; border-left: 5px solid #1e3a8a; padding-left: 8px; text-transform: none; }
+    @endif
     </style>
 </head>
 <body>

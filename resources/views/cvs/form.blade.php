@@ -29,6 +29,14 @@
                 </select>
             </label>
 
+            <label class="block">Modèle
+                <select name="template_id" class="block w-full mt-1 border-gray-300 rounded-md">
+                    @foreach (\Illuminate\Support\Facades\DB::table('templates')->where('is_active', true)->orderBy('id')->get() as $template)
+                        <option value="{{ $template->id }}" @selected(old('template_id', $cv->template_id) == $template->id)>{{ $template->name }}</option>
+                    @endforeach
+                </select>
+            </label>
+
             @foreach (['full_name' => 'Nom complet', 'email' => 'E-mail', 'phone' => 'Téléphone', 'city' => 'Ville'] as $field => $label)
                 <label class="block">{{ $label }}
                     <x-text-input name="personal_info[{{ $field }}]" class="block w-full mt-1" :value="old('personal_info.'.$field, $cv->personal_info[$field] ?? '')" />

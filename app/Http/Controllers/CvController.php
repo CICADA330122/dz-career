@@ -62,6 +62,7 @@ class CvController extends Controller
         return $request->validate([
             'title' => ['required', 'string', 'max:150'],
             'language' => ['required', 'in:fr,en'],
+            'template_id' => ['required', 'exists:templates,id'],
             'summary' => ['nullable', 'string', 'max:2000'],
             'personal_info.full_name' => ['required', 'string', 'max:150'],
             'personal_info.email' => ['required', 'email', 'max:255'],
