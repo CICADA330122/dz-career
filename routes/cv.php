@@ -11,3 +11,10 @@ Route::middleware('auth')->group(function () {
     Route::resource('cvs', CvController::class)->except('show');
     Route::resource('cvs.sections', CvSectionController::class)->only(['store', 'update', 'destroy']);
 });
+
+// Page publique des tarifs
+Route::get('tarifs', function () {
+    $packages = \Illuminate\Support\Facades\DB::table('packages')->where('is_active', true)->orderBy('price')->orderBy('id')->get();
+
+    return view('pricing', compact('packages'));
+})->name('pricing');
