@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Cv;
+use App\Services\EntitlementService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class CvController extends Controller
 {
@@ -59,7 +62,7 @@ class CvController extends Controller
 
     private function data(Request $request): array
     {
-        return $request->validate([
+        $data = $request->validate([
             'title' => ['required', 'string', 'max:150'],
             'language' => ['required', 'in:fr,en'],
             'template_id' => ['required', 'exists:templates,id'],
@@ -69,5 +72,13 @@ class CvController extends Controller
             'personal_info.phone' => ['nullable', 'string', 'max:30'],
             'personal_info.city' => ['nullable', 'string', 'max:100'],
         ]);
+
+        // Un modèle premium demande le droit « premium_templates ».
+        $premium = DB::table('templates')->where('id', $data['template_id'])->value('is_premium');
+        if ($premium && ! app(EntitlementService::class)->has($request->user(), 'premium_templates')) {
+            throw ValidationException::withMessages(['template_id' => 'Ce modèle est réservé aux packs payants.']);
+        }
+
+        return $data;
     }
 }

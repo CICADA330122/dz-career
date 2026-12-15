@@ -26,3 +26,6 @@ Route::get('tarifs', function () {
 
     return view('pricing', compact('packages'));
 })->name('pricing');
+
+// Page d'accueil (remplace celle de Laravel, car ce fichier est chargé en dernier)
+Route::view('/', 'home')->name('home');

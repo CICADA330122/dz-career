@@ -17,6 +17,9 @@
     <main class="max-w-5xl mx-auto px-4 py-12">
         <h1 class="text-3xl font-bold text-center">Choisis ton pack</h1>
         <p class="text-center text-gray-600 mt-2">Paiement unique, sans abonnement.</p>
+        @if (session('status'))
+            <p class="text-center text-emerald-700 mt-4">{{ session('status') }}</p>
+        @endif
 
         <div class="grid gap-6 mt-10 md:grid-cols-3">
             @foreach ($packages as $package)
